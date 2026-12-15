@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -q
+      - name: Offline demo gates on the critical finding
+        run: |
+          set +e
+          python -m depaudit.demo /tmp/demo --json /tmp/r.json
+          code=$?
+          set -e
+          test "$code" -eq 1
+          python -c "import json; c=json.load(open('/tmp/r.json'))['counts']; assert c=={'critical':1,'high':1,'medium':3,'low':0}, c; print(c)"
+      - name: Live smoke test against api.osv.dev
+        continue-on-error: true
+        run: |
+          echo "jinja2==2.10" > /tmp/old-req.txt
+          depaudit /tmp/old-req.txt --json /tmp/live.json --fail-on critical || true
+          python -c "import json; d=json.load(open('/tmp/live.json')); print(d['counts']); assert len(d['findings'])>0"
