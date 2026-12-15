@@ -1,0 +1,130 @@
+{
+  "dependencies": 7,
+  "unpinned": [
+    "acme-utils"
+  ],
+  "counts": {
+    "critical": 1,
+    "high": 1,
+    "medium": 3,
+    "low": 0
+  },
+  "findings": [
+    {
+      "package": "acme-templates",
+      "version": "2.3.0",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "dev": false,
+      "id": "DEMO-2026-0001",
+      "aliases": [
+        "CVE-0000-0001"
+      ],
+      "summary": "Template sandbox escape in acme-templates",
+      "severity": "critical",
+      "score": 9.8,
+      "fixed_in": "2.4.1",
+      "ignored": false,
+      "ignore_reason": ""
+    },
+    {
+      "package": "acme-merge",
+      "version": "4.1.0",
+      "ecosystem": "npm",
+      "source": "package-lock.json",
+      "dev": false,
+      "id": "DEMO-2026-0004",
+      "aliases": [],
+      "summary": "Prototype pollution in acme-merge",
+      "severity": "high",
+      "score": 8.2,
+      "fixed_in": "4.2.0",
+      "ignored": false,
+      "ignore_reason": ""
+    },
+    {
+      "package": "acme-templates",
+      "version": "2.3.0",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "dev": false,
+      "id": "DEMO-2026-0002",
+      "aliases": [],
+      "summary": "Reflected XSS in acme-templates error page",
+      "severity": "medium",
+      "score": 6.1,
+      "fixed_in": "2.5.0",
+      "ignored": false,
+      "ignore_reason": ""
+    },
+    {
+      "package": "acme-http",
+      "version": "1.8.2",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "dev": false,
+      "id": "DEMO-2026-0003",
+      "aliases": [
+        "GHSA-demo-0003-xxxx"
+      ],
+      "summary": "Request smuggling in acme-http",
+      "severity": "medium",
+      "score": null,
+      "fixed_in": "1.9.0",
+      "ignored": false,
+      "ignore_reason": ""
+    },
+    {
+      "package": "acme-yaml",
+      "version": "6.0",
+      "ecosystem": "PyPI",
+      "source": "requirements.txt",
+      "dev": false,
+      "id": "DEMO-2026-0005",
+      "aliases": [],
+      "summary": "Denial of service in acme-yaml (no fix released yet)",
+      "severity": "medium",
+      "score": null,
+      "fixed_in": null,
+      "ignored": false,
+      "ignore_reason": ""
+    }
+  ],
+  "upgrade_plan": [
+    {
+      "ecosystem": "PyPI",
+      "package": "acme-http",
+      "from": "1.8.2",
+      "to": "1.9.0",
+      "clears": 1,
+      "no_fix_yet": []
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "acme-templates",
+      "from": "2.3.0",
+      "to": "2.5.0",
+      "clears": 2,
+      "no_fix_yet": []
+    },
+    {
+      "ecosystem": "PyPI",
+      "package": "acme-yaml",
+      "from": "6.0",
+      "to": null,
+      "clears": 0,
+      "no_fix_yet": [
+        "DEMO-2026-0005"
+      ]
+    },
+    {
+      "ecosystem": "npm",
+      "package": "acme-merge",
+      "from": "4.1.0",
+      "to": "4.2.0",
+      "clears": 1,
+      "no_fix_yet": []
+    }
+  ],
+  "warnings": []
+}

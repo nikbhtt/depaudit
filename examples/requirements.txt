@@ -1,0 +1,7 @@
+# web app
+-r requirements-base.txt
+acme-templates==2.3.0
+acme-http == 1.8.2 ; python_version >= "3.9"
+acme-yaml==6.0 \
+    --hash=sha256:0000000000000000000000000000000000000000000000000000000000000000
+acme-utils>=1.0,<2      # not pinned
