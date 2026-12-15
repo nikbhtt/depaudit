@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depaudit"
+version = "0.1.0"
+description = "Audit Python and npm lockfiles against OSV.dev, with expiring ignores and a CI gate."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nikhil Bhatt" }]
+requires-python = ">=3.11"
+dependencies = ["packaging>=23"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+depaudit = "depaudit.cli:main"
+
+[tool.setuptools]
+packages = ["depaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
